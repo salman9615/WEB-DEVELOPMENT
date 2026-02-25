@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spark — Fund Pakistan's Future</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange:        #E85D04;
+    --orange-dark:   #C44A00;
+    --orange-hover:  #D95400;
+    --orange-pale:   #FFF3EA;
+    --orange-border: #FFCFAD;
+    --amber:         #F48C06;
+    --bg:            #FDFAF5;
+    --surface:       #FFFFFF;
+    --surface2:      #FFF6EC;
+    --surface3:      #FFF0DF;
+    --border:        #EDD9C0;
+    --border-mid:    #E2C4A0;
+    --text:          #1C1005;
+    --text-mid:      #3D2B10;
+    --muted:         #7A5C38;
+    --muted-lt:      #A8845A;
+    --teal:          #007A7C;
+    --green:         #1F7A4A;
+    --footer-bg:     #1C1005;
+    --footer-border: #3F2610;
+    --white:         #FFFFFF;
+    --radius:        14px;
+    --shadow:        0 2px 16px rgba(232,93,4,0.10);
+    --shadow-lg:     0 12px 40px rgba(232,93,4,0.18);
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--surface2); }
+  ::-webkit-scrollbar-thumb { background: var(--orange-border); border-radius: 3px; }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 200;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 56px; height: 70px;
+    background: rgba(253,250,245,0.96);
+    backdrop-filter: blur(18px);
+    border-bottom: 1.5px solid var(--border);
+    box-shadow: 0 1px 12px rgba(232,93,4,0.06);
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900; font-size: 26px; color: var(--orange);
+    letter-spacing: -0.5px; display: flex; align-items: center; gap: 10px; cursor: pointer;
+  }
+  .logo-icon {
+    width: 34px; height: 34px; background: var(--orange); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; color: #fff; flex-shrink: 0; font-style: normal;
+  }
+  .logo-sub { font-size: 10px; font-family: 'Outfit', sans-serif; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); display: block; line-height: 1; margin-top: -2px; }
+  .nav-links { display: flex; align-items: center; gap: 4px; }
+  .nav-btn { background: none; border: none; color: var(--muted); font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; padding: 8px 16px; border-radius: 8px; transition: all 0.2s; }
+  .nav-btn:hover { color: var(--orange); background: var(--orange-pale); }
+  .nav-cta { background: var(--orange) !important; color: #fff !important; font-weight: 700 !important; padding: 10px 24px !important; border-radius: 10px !important; font-size: 14px !important; box-shadow: 0 3px 14px rgba(232,93,4,0.28) !important; transition: all 0.2s !important; }
+  .nav-cta:hover { background: var(--orange-hover) !important; transform: translateY(-1px); }
+
+  /* ── PAGES ── */
+  .page { display: none; animation: fadeUp 0.3s ease both; }
+  .page.active { display: block; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+  /* ── HERO ── */
+  .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 560px; overflow: hidden; }
+  .hero-left { padding: 76px 64px 76px 56px; display: flex; flex-direction: column; justify-content: center; background: var(--surface); border-right: 1.5px solid var(--border); }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--orange-pale); border: 1.5px solid var(--orange-border); color: var(--orange-dark); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; padding: 6px 14px; border-radius: 20px; margin-bottom: 28px; width: fit-content; }
+  .hero-badge-dot { width: 6px; height: 6px; background: var(--orange); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(36px, 4.2vw, 60px); font-weight: 900; line-height: 1.08; letter-spacing: -1px; color: var(--text); margin-bottom: 22px; }
+  .hero h1 em { font-style: italic; color: var(--orange); }
+  .hero p { font-size: 16px; color: var(--muted); max-width: 410px; margin-bottom: 40px; line-height: 1.78; }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn { padding: 14px 32px; border-radius: 10px; border: none; font-family: 'Outfit', sans-serif; font-size: 15px; font-weight: 700; cursor: pointer; transition: all 0.25s; display: inline-flex; align-items: center; gap: 8px; }
+  .btn-primary { background: var(--orange); color: #fff; box-shadow: 0 4px 18px rgba(232,93,4,0.32); }
+  .btn-primary:hover { background: var(--orange-hover); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(232,93,4,0.42); }
+  .btn-ghost { background: transparent; color: var(--text-mid); border: 1.5px solid var(--border-mid); }
+  .btn-ghost:hover { border-color: var(--orange); color: var(--orange); background: var(--orange-pale); }
+  .hero-right { position: relative; overflow: hidden; background: #1C1005; }
+  .hero-mosaic { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; height: 100%; gap: 2px; }
+  .hero-mosaic img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; filter: brightness(0.92) saturate(1.1); }
+  .hero-mosaic img:hover { transform: scale(1.05); filter: brightness(1) saturate(1.15); }
+  .hero-mosaic .span2 { grid-row: span 2; }
+
+  /* ── TRUST BAR ── */
+  .trust-bar { background: var(--orange); display: flex; }
+  .trust-stat { flex: 1; text-align: center; padding: 28px 0; border-right: 1px solid rgba(255,255,255,0.18); transition: background 0.2s; cursor: default; }
+  .trust-stat:last-child { border-right: none; }
+  .trust-stat:hover { background: rgba(255,255,255,0.07); }
+  .trust-num { font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 900; color: #fff; display: block; line-height: 1; }
+  .trust-label { font-size: 11px; color: rgba(255,255,255,0.75); margin-top: 5px; text-transform: uppercase; letter-spacing: 1.2px; font-weight: 600; }
+
+  /* ── HOW IT WORKS ── */
+  .hiw-section { background: var(--surface); border-top: 1.5px solid var(--border); border-bottom: 1.5px solid var(--border); padding: 64px 56px; }
+  .hiw-inner { max-width: 1160px; margin: 0 auto; }
+  .section-eyebrow { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--orange); margin-bottom: 10px; }
+  .section-heading { font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 900; color: var(--text); margin-bottom: 48px; letter-spacing: -0.5px; }
+  .section-heading span { color: var(--orange); font-style: italic; }
+  .hiw-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .hiw-card { padding: 32px; border: 1.5px solid var(--border); border-radius: var(--radius); background: var(--bg); transition: all 0.25s; }
+  .hiw-card:hover { border-color: var(--orange-border); box-shadow: var(--shadow); transform: translateY(-3px); }
+  .hiw-num { width: 44px; height: 44px; background: var(--orange); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 900; color: #fff; margin-bottom: 18px; }
+  .hiw-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+  .hiw-desc { font-size: 14px; color: var(--muted); line-height: 1.72; }
+
+  /* ── EXPLORE ── */
+  .explore-section { padding: 72px 56px; max-width: 1280px; margin: 0 auto; }
+  .section-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 32px; }
+  .categories { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 36px; }
+  .cat-chip { padding: 8px 20px; border-radius: 25px; border: 1.5px solid var(--border); font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; background: var(--surface); color: var(--muted); font-family: 'Outfit', sans-serif; }
+  .cat-chip.active, .cat-chip:hover { background: var(--orange); color: #fff; border-color: var(--orange); box-shadow: 0 3px 12px rgba(232,93,4,0.28); }
+
+  /* ── PROJECT GRID ── */
+  .project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 26px; }
+  .project-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 18px; overflow: hidden; cursor: pointer; transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1); box-shadow: 0 1px 8px rgba(0,0,0,0.04); }
+  .project-card:hover { border-color: var(--orange); transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+  .card-thumb { height: 200px; position: relative; overflow: hidden; }
+  .card-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; filter: saturate(1.05); }
+  .project-card:hover .card-thumb img { transform: scale(1.08); }
+  .card-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 35%, rgba(28,16,5,0.62) 100%); }
+  .card-badge { position: absolute; top: 12px; left: 12px; background: var(--orange); color: #fff; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 4px 11px; border-radius: 20px; }
+  .card-body { padding: 20px 22px 22px; }
+  .creator-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .creator-avatar-sm { width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(135deg, var(--orange), var(--amber)); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #fff; flex-shrink: 0; }
+  .creator-name-sm { font-size: 12px; color: var(--muted); font-weight: 500; }
+  .card-location { font-size: 11px; color: var(--muted-lt); margin-left: auto; }
+  .card-title { font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700; color: var(--text); margin-bottom: 7px; line-height: 1.3; }
+  .card-desc { font-size: 13px; color: var(--muted); line-height: 1.65; margin-bottom: 16px; }
+  .card-pct { font-size: 12px; color: var(--teal); font-weight: 700; margin-bottom: 5px; }
+  .progress-bar { height: 5px; background: var(--surface3); border-radius: 3px; margin-bottom: 14px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--orange), var(--amber)); }
+  .card-meta { display: flex; justify-content: space-between; align-items: center; }
+  .card-raised { font-weight: 700; color: var(--text); font-size: 14px; }
+  .card-raised span { color: var(--muted); font-weight: 400; font-size: 12px; }
+  .card-days { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 8px; background: var(--surface2); color: var(--muted); }
+  .card-days.funded { background: #D1FAE5; color: #065F46; }
+
+  /* ── CREATE FORM ── */
+  .form-header { background: linear-gradient(135deg, var(--orange-dark) 0%, var(--orange) 60%, var(--amber) 100%); padding: 64px 56px 52px; position: relative; overflow: hidden; }
+  .form-header::after { content: ''; position: absolute; right: -80px; top: -80px; width: 320px; height: 320px; border-radius: 50%; background: rgba(255,255,255,0.07); }
+  .form-header::before { content: ''; position: absolute; left: 45%; bottom: -60px; width: 200px; height: 200px; border-radius: 50%; background: rgba(255,255,255,0.04); }
+  .form-header h1 { font-family: 'Playfair Display', serif; font-size: 46px; font-weight: 900; color: #fff; letter-spacing: -1px; position: relative; z-index: 1; }
+  .form-header p { color: rgba(255,255,255,0.8); font-size: 16px; margin-top: 10px; position: relative; z-index: 1; }
+  .form-body { max-width: 700px; margin: 0 auto; padding: 52px 56px; }
+  .form-group { margin-bottom: 26px; }
+  .form-label { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text-mid); margin-bottom: 9px; }
+  .form-input, .form-textarea, .form-select { width: 100%; padding: 13px 17px; background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px; color: var(--text); font-family: 'Outfit', sans-serif; font-size: 15px; transition: all 0.2s; outline: none; }
+  .form-input:focus, .form-textarea:focus, .form-select:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(232,93,4,0.12); }
+  .form-input::placeholder, .form-textarea::placeholder { color: var(--muted-lt); }
+  .form-textarea { min-height: 128px; resize: vertical; }
+  .form-select option { background: #fff; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .field-hint { font-size: 12px; color: var(--muted-lt); margin-top: 5px; }
+  .submit-btn { width: 100%; padding: 17px; background: var(--orange); color: #fff; border: none; border-radius: 12px; font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 800; cursor: pointer; transition: all 0.25s; margin-top: 14px; box-shadow: 0 6px 22px rgba(232,93,4,0.32); letter-spacing: -0.2px; }
+  .submit-btn:hover { background: var(--orange-hover); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(232,93,4,0.42); }
+
+  /* ── DETAIL ── */
+  .detail-hero { height: 400px; position: relative; overflow: hidden; }
+  .detail-hero img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.88) saturate(1.1); }
+  .detail-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(28,16,5,0.08) 0%, rgba(28,16,5,0.80) 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 40px 56px; }
+  .detail-cat-badge { display: inline-block; background: var(--orange); color: #fff; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; padding: 5px 14px; border-radius: 20px; margin-bottom: 14px; }
+  .detail-title { font-family: 'Playfair Display', serif; font-size: 44px; font-weight: 900; color: #fff; line-height: 1.1; letter-spacing: -1px; max-width: 680px; text-shadow: 0 2px 12px rgba(0,0,0,0.3); }
+  .detail-body { max-width: 1120px; margin: 0 auto; padding: 0 56px 80px; }
+  .detail-meta-row { display: flex; align-items: center; gap: 14px; padding: 20px 0; border-bottom: 1.5px solid var(--border); margin-bottom: 40px; }
+  .creator-avatar-lg { width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg, var(--orange), var(--amber)); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; color: #fff; box-shadow: 0 3px 10px rgba(232,93,4,0.3); flex-shrink: 0; }
+  .creator-info strong { display: block; font-size: 15px; font-weight: 700; color: var(--text); }
+  .creator-info span { font-size: 12px; color: var(--muted); }
+  .meta-city { margin-left: auto; font-size: 13px; color: var(--muted); }
+  .detail-grid { display: grid; grid-template-columns: 1fr 350px; gap: 52px; align-items: start; }
+  .detail-desc { font-size: 16px; line-height: 1.88; color: var(--text-mid); }
+  .detail-desc p { margin-bottom: 18px; }
+
+  /* ── SIDEBAR ── */
+  .sidebar { background: var(--surface); border: 1.5px solid var(--border); border-radius: 18px; padding: 28px; position: sticky; top: 88px; box-shadow: var(--shadow); }
+  .sidebar-raised { font-family: 'Playfair Display', serif; font-size: 40px; font-weight: 900; color: var(--orange); line-height: 1; }
+  .sidebar-goal { font-size: 14px; color: var(--muted); margin-top: 4px; margin-bottom: 14px; }
+  .sidebar-progress { height: 7px; background: var(--surface3); border-radius: 4px; margin-bottom: 18px; overflow: hidden; }
+  .sidebar-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--orange), var(--amber)); }
+  .sidebar-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 26px; }
+  .s-stat-num { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: var(--text); }
+  .s-stat-label { font-size: 11px; color: var(--muted); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.8px; }
+  .tiers-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text-mid); margin-bottom: 12px; }
+  .tier { border: 1.5px solid var(--border); border-radius: 10px; padding: 14px 15px; margin-bottom: 9px; cursor: pointer; transition: all 0.2s; background: var(--bg); }
+  .tier:hover, .tier.selected { border-color: var(--orange); background: var(--orange-pale); }
+  .tier-price { font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 800; color: var(--orange); }
+  .tier-name { font-size: 14px; font-weight: 600; color: var(--text); margin: 3px 0; }
+  .tier-perk { font-size: 12px; color: var(--muted); }
+  .custom-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text-mid); margin: 16px 0 8px; }
+  .custom-row { display: flex; align-items: center; margin-bottom: 18px; }
+  .rs-sign { padding: 12px 14px; background: var(--surface2); border: 1.5px solid var(--border); border-right: none; border-radius: 9px 0 0 9px; color: var(--muted); font-weight: 700; font-size: 13px; }
+  .custom-row input { flex: 1; padding: 12px 15px; background: var(--surface); border: 1.5px solid var(--border); border-left: none; border-radius: 0 9px 9px 0; color: var(--text); font-family: 'Outfit', sans-serif; font-size: 15px; outline: none; transition: border-color 0.2s; }
+  .custom-row input:focus { border-color: var(--orange); }
+  .back-btn-main { width: 100%; padding: 16px; background: var(--orange); color: #fff; border: none; border-radius: 10px; font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 800; cursor: pointer; transition: all 0.25s; box-shadow: 0 5px 16px rgba(232,93,4,0.3); }
+  .back-btn-main:hover { background: var(--orange-hover); transform: translateY(-2px); }
+
+  /* ── UPDATES ── */
+  .updates-wrap { margin-top: 50px; border-top: 1.5px solid var(--border); padding-top: 38px; }
+  .updates-heading { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 800; color: var(--text); margin-bottom: 26px; }
+  .update-card { display: flex; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--border); }
+  .update-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--orange); margin-top: 5px; flex-shrink: 0; box-shadow: 0 0 0 4px rgba(232,93,4,0.14); }
+  .update-date { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; white-space: nowrap; }
+  .update-title { font-weight: 700; font-size: 15px; color: var(--text); margin-bottom: 5px; }
+  .update-body { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+  /* ── UPDATE FORM ── */
+  .update-form-box { background: var(--surface2); border: 1.5px solid var(--border); border-radius: 12px; padding: 22px; margin-bottom: 24px; }
+  .uf-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text-mid); margin-bottom: 12px; }
+  .uf-input, .uf-textarea { width: 100%; background: var(--surface); border: 1.5px solid var(--border); border-radius: 9px; color: var(--text); font-family: 'Outfit', sans-serif; font-size: 14px; padding: 11px 14px; outline: none; margin-bottom: 9px; transition: border-color 0.2s; }
+  .uf-input:focus, .uf-textarea:focus { border-color: var(--orange); }
+  .uf-textarea { min-height: 78px; resize: vertical; }
+  .uf-btn { padding: 10px 22px; background: var(--orange); color: #fff; border: none; border-radius: 9px; font-weight: 700; font-size: 13px; cursor: pointer; font-family: 'Outfit', sans-serif; transition: all 0.2s; }
+  .uf-btn:hover { background: var(--orange-hover); }
+
+  /* ── BACK NAV ── */
+  .back-nav { display: inline-flex; align-items: center; gap: 7px; background: var(--surface); border: 1.5px solid var(--border); color: var(--text-mid); font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; padding: 9px 16px; border-radius: 9px; transition: all 0.2s; position: absolute; top: 18px; left: 20px; z-index: 10; }
+  .back-nav:hover { border-color: var(--orange); color: var(--orange); background: var(--orange-pale); }
+
+  /* ── PAYMENT MODAL ── */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(28,16,5,0.65); z-index: 1000; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(6px); opacity: 0; pointer-events: none; transition: opacity 0.25s; }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal { background: var(--surface); border: 1.5px solid var(--border); border-radius: 22px; padding: 40px 44px; width: 480px; max-width: 95vw; transform: translateY(20px) scale(0.98); transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1); max-height: 90vh; overflow-y: auto; position: relative; box-shadow: 0 24px 80px rgba(0,0,0,0.25); }
+  .modal-overlay.open .modal { transform: translateY(0) scale(1); }
+  .modal-x { position: absolute; top: 16px; right: 18px; background: var(--surface2); border: none; color: var(--muted); width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 17px; cursor: pointer; transition: all 0.2s; }
+  .modal-x:hover { background: var(--orange-pale); color: var(--orange); }
+  .modal-h { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 900; color: var(--text); margin-bottom: 3px; }
+  .modal-sub { font-size: 13px; color: var(--muted); margin-bottom: 26px; }
+  .pay-amount-box { background: linear-gradient(135deg, var(--orange-dark), var(--orange), var(--amber)); border-radius: 14px; padding: 22px; text-align: center; margin-bottom: 24px; }
+  .pay-amount-box .lbl { font-size: 12px; color: rgba(255,255,255,0.78); margin-bottom: 4px; }
+  .pay-amount-box .amt { font-family: 'Playfair Display', serif; font-size: 48px; font-weight: 900; color: #fff; line-height: 1; }
+  .pay-amount-box .curr { font-size: 13px; color: rgba(255,255,255,0.8); margin-top: 4px; }
+  .card-visual { background: linear-gradient(135deg, #1C1005, #4A1E00); border-radius: 16px; padding: 24px; margin-bottom: 24px; position: relative; overflow: hidden; height: 160px; }
+  .card-visual::before { content: ''; position: absolute; top: -40px; right: -40px; width: 160px; height: 160px; border-radius: 50%; background: rgba(232,93,4,0.2); }
+  .card-chip { width: 38px; height: 28px; background: linear-gradient(135deg, var(--amber), #D4A017); border-radius: 5px; margin-bottom: 18px; position: relative; z-index: 1; }
+  .card-num { font-size: 17px; letter-spacing: 3px; color: rgba(255,255,255,0.85); margin-bottom: 16px; position: relative; z-index: 1; font-family: 'Outfit', sans-serif; }
+  .card-bot { display: flex; justify-content: space-between; font-size: 12px; color: rgba(255,255,255,0.6); position: relative; z-index: 1; }
+  .pay-form .form-group { margin-bottom: 16px; }
+  .pay-form .form-input { padding: 12px 16px; }
+  .two-col { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+  .pay-submit { width: 100%; padding: 16px; background: var(--orange); color: #fff; border: none; border-radius: 11px; font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 800; cursor: pointer; transition: all 0.25s; margin-top: 8px; box-shadow: 0 5px 18px rgba(232,93,4,0.32); }
+  .pay-submit:hover { background: var(--orange-hover); transform: translateY(-2px); }
+  .secure-note { display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 12px; font-size: 11px; color: var(--muted); text-align: center; }
+
+  /* ── SUCCESS ── */
+  .success-wrap { text-align: center; padding: 32px 12px; }
+  .success-icon { font-size: 68px; margin-bottom: 18px; display: block; animation: popIn 0.6s cubic-bezier(0.34,1.56,0.64,1) both; }
+  @keyframes popIn { from{transform:scale(0.4);opacity:0;} to{transform:scale(1);opacity:1;} }
+  .success-wrap h2 { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 900; color: var(--text); margin-bottom: 10px; }
+  .success-wrap p { color: var(--muted); font-size: 15px; line-height: 1.7; }
+  .success-btn { margin-top: 24px; padding: 14px 32px; background: var(--orange); color: #fff; border: none; border-radius: 10px; font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 800; cursor: pointer; transition: all 0.25s; box-shadow: 0 5px 16px rgba(232,93,4,0.3); }
+  .success-btn:hover { background: var(--orange-hover); transform: translateY(-2px); }
+
+  /* ── TOAST ── */
+  .toast { position: fixed; bottom: 28px; right: 28px; z-index: 9000; background: var(--text); border-radius: 10px; padding: 14px 22px; font-size: 13px; font-weight: 600; color: #fff; transform: translateY(70px); transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1); box-shadow: 0 6px 24px rgba(0,0,0,0.22); }
+  .toast.show { transform: translateY(0); }
+
+  /* ── EMPTY STATE ── */
+  .empty-state { text-align: center; padding: 90px 20px; }
+  .empty-icon { font-size: 68px; margin-bottom: 20px; display: block; }
+  .empty-state h3 { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 800; color: var(--text); margin-bottom: 10px; }
+  .empty-state p { color: var(--muted); font-size: 15px; margin-bottom: 28px; }
+
+  /* ═══════════════════ FOOTER ═══════════════════ */
+  footer { background: var(--footer-bg); color: rgba(255,255,255,0.75); font-size: 14px; }
+  .footer-top { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 48px; padding: 64px 56px 56px; border-bottom: 1px solid var(--footer-border); max-width: 1280px; margin: 0 auto; }
+  .footer-brand p { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.75; max-width: 260px; margin-bottom: 24px; margin-top: 14px; }
+  .footer-logo { display: flex; align-items: center; gap: 10px; font-family: 'Playfair Display', serif; font-weight: 900; font-size: 22px; color: #fff; margin-bottom: 2px; }
+  .footer-logo-icon { width: 34px; height: 34px; background: var(--orange); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 20px; color: #fff; flex-shrink: 0; }
+  .footer-social { display: flex; gap: 10px; }
+  .social-btn { width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; transition: all 0.2s; text-decoration: none; color: rgba(255,255,255,0.7); font-weight: 600; }
+  .social-btn:hover { background: var(--orange); border-color: var(--orange); color: #fff; }
+  .footer-trust { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 20px; }
+  .trust-badge { display: flex; align-items: center; gap: 6px; font-size: 11px; color: rgba(255,255,255,0.45); }
+  .footer-col h4 { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 18px; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a { color: rgba(255,255,255,0.55); text-decoration: none; font-size: 13px; transition: color 0.2s; cursor: pointer; }
+  .footer-col ul li a:hover { color: var(--amber); }
+  .footer-newsletter h4 { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 10px; }
+  .footer-newsletter p { font-size: 12px; color: rgba(255,255,255,0.5); margin-bottom: 16px; line-height: 1.6; }
+  .nl-form { display: flex; }
+  .nl-form input { flex: 1; padding: 11px 15px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-right: none; border-radius: 9px 0 0 9px; color: #fff; font-family: 'Outfit', sans-serif; font-size: 13px; outline: none; transition: border-color 0.2s; }
+  .nl-form input::placeholder { color: rgba(255,255,255,0.35); }
+  .nl-form input:focus { border-color: var(--orange); }
+  .nl-form button { padding: 11px 18px; background: var(--orange); color: #fff; border: none; border-radius: 0 9px 9px 0; font-size: 13px; font-weight: 700; cursor: pointer; transition: background 0.2s; white-space: nowrap; }
+  .nl-form button:hover { background: var(--orange-hover); }
+  .footer-contact { margin-top: 28px; }
+  .footer-contact h4 { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 12px; }
+  .footer-contact div { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 2; }
+  .footer-cities { padding: 22px 56px; border-bottom: 1px solid var(--footer-border); max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .city-badge { display: inline-flex; align-items: center; gap: 7px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 20px; padding: 5px 14px; font-size: 12px; color: rgba(255,255,255,0.6); cursor: pointer; transition: all 0.2s; }
+  .city-badge:hover, .city-badge.active { border-color: var(--orange); background: rgba(232,93,4,0.15); color: var(--amber); }
+  .city-badge.soon { border-style: dashed; opacity: 0.5; pointer-events: none; }
+  .footer-bottom { max-width: 1280px; margin: 0 auto; padding: 20px 56px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .footer-copy { font-size: 12px; color: rgba(255,255,255,0.35); }
+  .footer-links { display: flex; gap: 22px; }
+  .footer-links a { font-size: 12px; color: rgba(255,255,255,0.35); text-decoration: none; transition: color 0.2s; cursor: pointer; }
+  .footer-links a:hover { color: var(--amber); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1000px) {
+    nav { padding: 0 20px; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { height: 280px; }
+    .hero-left { padding: 52px 24px; }
+    .trust-bar { flex-wrap: wrap; }
+    .trust-stat { flex: 1 1 50%; }
+    .explore-section, .hiw-section { padding: 48px 20px; }
+    .hiw-grid { grid-template-columns: 1fr; }
+    .detail-grid { grid-template-columns: 1fr; }
+    .form-body { padding: 36px 20px; }
+    .form-row { grid-template-columns: 1fr; }
+    .form-header { padding: 44px 20px 36px; }
+    .detail-overlay { padding: 24px 20px; }
+    .detail-title { font-size: 28px; }
+    .detail-body { padding: 0 20px 60px; }
+    .sidebar { position: static; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 36px; padding: 48px 20px 40px; }
+    .footer-brand { grid-column: span 2; }
+    .footer-cities, .footer-bottom { padding: 18px 20px; }
+  }
+  @media (max-width: 600px) {
+    .footer-top { grid-template-columns: 1fr; }
+    .footer-brand { grid-column: span 1; }
+    .hero h1 { font-size: 34px; }
+    .section-heading { font-size: 26px; }
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo" onclick="showPage('home')">
+    <div class="logo-icon">✦</div>
+    <div>
+      Spark
+      <span class="logo-sub">Pakistan's Crowdfunding Platform</span>
+    </div>
+  </div>
+  <div class="nav-links">
+    <button class="nav-btn" onclick="showPage('home')">Explore</button>
+    <button class="nav-btn" onclick="showPage('my-projects')">My Projects</button>
+    <button class="nav-btn nav-cta" onclick="showPage('create')">+ Start a Project</button>
+  </div>
+</nav>
+
+<!-- ═══════════ HOME ═══════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-badge"><span class="hero-badge-dot"></span> Pakistan's Fastest Growing Platform</div>
+      <h1>Turn Your<br><em>Dream</em> Into<br>a Movement</h1>
+      <p>From Karachi to Khyber, Lahore to Gwadar — Spark empowers Pakistani creators, entrepreneurs, and changemakers to raise funds and build a better future.</p>
+      <div class="hero-btns">
+        <button class="btn btn-primary" onclick="showPage('create')">Launch Your Project</button>
+        <button class="btn btn-ghost" onclick="document.getElementById('explore-section').scrollIntoView({behavior:'smooth'})">Browse Projects →</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-mosaic">
+        <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=700&q=80" class="span2" alt="entrepreneur working">
+        <img src="https://images.unsplash.com/photo-1604480132736-44c188fe4d20?w=400&q=80" alt="artisan craft">
+        <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=400&q=80" alt="community project">
+      </div>
+    </div>
+  </div>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-stat"><span class="trust-num" id="stat-raised">PKR 18.4B</span><div class="trust-label">Total Raised</div></div>
+    <div class="trust-stat"><span class="trust-num" id="stat-projects">3,240</span><div class="trust-label">Projects Funded</div></div>
+    <div class="trust-stat"><span class="trust-num" id="stat-backers">210K+</span><div class="trust-label">Backers</div></div>
+    <div class="trust-stat"><span class="trust-num">79%</span><div class="trust-label">Success Rate</div></div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="hiw-section">
+    <div class="hiw-inner">
+      <div class="section-eyebrow">Simple & Transparent</div>
+      <div class="section-heading">How <span>Spark</span> Works</div>
+      <div class="hiw-grid">
+        <div class="hiw-card">
+          <div class="hiw-num">01</div>
+          <div class="hiw-title">Create Your Campaign</div>
+          <div class="hiw-desc">Share your vision, set a funding goal, and choose a deadline. Add your story, images, and reward tiers for backers. Launch in minutes — no technical experience needed.</div>
+        </div>
+        <div class="hiw-card">
+          <div class="hiw-num">02</div>
+          <div class="hiw-title">Spread the Word</div>
+          <div class="hiw-desc">Share your campaign on WhatsApp, Facebook, Instagram, and across your network. Spark also promotes active campaigns to relevant audiences across Pakistan's major cities.</div>
+        </div>
+        <div class="hiw-card">
+          <div class="hiw-num">03</div>
+          <div class="hiw-title">Receive Funds & Deliver</div>
+          <div class="hiw-desc">Funds are securely held and released when your goal is met. Keep backers engaged with project updates, deliver on your rewards, and build a loyal community around your work.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPLORE -->
+  <div class="explore-section" id="explore-section">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">Live Campaigns</div>
+        <div class="section-heading" style="margin-bottom:0">Discover <span>Projects</span></div>
+      </div>
+    </div>
+    <div class="categories" id="category-filter">
+      <button class="cat-chip active" onclick="filterCat('all',this)">All</button>
+      <button class="cat-chip" onclick="filterCat('tech',this)">Tech</button>
+      <button class="cat-chip" onclick="filterCat('art',this)">Art & Craft</button>
+      <button class="cat-chip" onclick="filterCat('music',this)">Music</button>
+      <button class="cat-chip" onclick="filterCat('film',this)">Film</button>
+      <button class="cat-chip" onclick="filterCat('food',this)">Food</button>
+      <button class="cat-chip" onclick="filterCat('education',this)">Education</button>
+      <button class="cat-chip" onclick="filterCat('community',this)">Community</button>
+    </div>
+    <div class="project-grid" id="project-grid"></div>
+  </div>
+
+</div>
+
+<!-- ═══════════ CREATE ═══════════ -->
+<div id="page-create" class="page">
+  <div class="form-header">
+    <h1>Launch Your Campaign</h1>
+    <p>Share your vision with Pakistan. Every great movement begins with a single bold step.</p>
+  </div>
+  <div class="form-body">
+    <div class="form-group">
+      <label class="form-label">Project Title</label>
+      <input class="form-input" id="new-title" type="text" placeholder="Give your project a clear, powerful name…">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Category</label>
+      <select class="form-select" id="new-category">
+        <option value="tech">Tech & Innovation</option>
+        <option value="art">Art & Craft</option>
+        <option value="music">Music</option>
+        <option value="film">Film & Documentary</option>
+        <option value="food">Food & Beverage</option>
+        <option value="education">Education</option>
+        <option value="community">Community & Social</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Short Pitch</label>
+      <input class="form-input" id="new-short-desc" type="text" placeholder="Describe your project in one compelling sentence…">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Full Story</label>
+      <textarea class="form-textarea" id="new-desc" placeholder="Tell your full story — the problem you are solving, who it helps, and how funds will be used. Be specific and personal."></textarea>
+      <div class="field-hint">A compelling story increases funding success by 3x.</div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Funding Goal (PKR)</label>
+        <input class="form-input" id="new-goal" type="number" placeholder="e.g. 500000">
+        <div class="field-hint">Set a realistic, achievable goal.</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Duration (Days)</label>
+        <input class="form-input" id="new-days" type="number" placeholder="30" min="1" max="90">
+        <div class="field-hint">30–45 days works best for most campaigns.</div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Cover Image</label>
+      <select class="form-select" id="new-image-select">
+        <option value="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1200&q=85">Technology / Innovation</option>
+        <option value="https://images.unsplash.com/photo-1604480132736-44c188fe4d20?w=1200&q=85">Handicraft / Traditional Art</option>
+        <option value="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=1200&q=85">Music / Performance</option>
+        <option value="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=1200&q=85">Film / Documentary</option>
+        <option value="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=1200&q=85">Food & Cuisine</option>
+        <option value="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1200&q=85">Education / Learning</option>
+        <option value="https://images.unsplash.com/photo-1542601906897-ecd6df2ef17a?w=1200&q=85">Community / Environment</option>
+        <option value="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=85">Construction / Infrastructure</option>
+      </select>
+    </div>
+    <button class="submit-btn" onclick="createProject()">Launch Campaign →</button>
+  </div>
+</div>
+
+<!-- ═══════════ MY PROJECTS ═══════════ -->
+<div id="page-my-projects" class="page">
+  <div class="form-header" style="background:linear-gradient(135deg,#5A1900,var(--orange-dark),var(--orange))">
+    <h1>My Campaigns</h1>
+    <p>Track performance and keep your backers informed with timely updates.</p>
+  </div>
+  <div class="explore-section"><div id="my-projects-content"></div></div>
+</div>
+
+<!-- ═══════════ DETAIL ═══════════ -->
+<div id="page-detail" class="page">
+  <div style="position:relative">
+    <button class="back-nav" onclick="showPage('home')">← Back to Projects</button>
+  </div>
+  <div id="detail-content"></div>
+</div>
+
+<!-- ═══════════ PAYMENT MODAL ═══════════ -->
+<div class="modal-overlay" id="payment-modal">
+  <div class="modal">
+    <button class="modal-x" onclick="closeModal()">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ═══════════════════════════════════
+     FOOTER
+═══════════════════════════════════ -->
+<footer>
+  <div class="footer-top">
+    <!-- Brand -->
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="footer-logo-icon">✦</div>
+        Spark
+      </div>
+      <p>Empowering Pakistani creators, entrepreneurs, and changemakers to bring bold ideas to life — one contribution at a time.</p>
+      <div class="footer-social">
+        <a class="social-btn" title="Facebook">f</a>
+        <a class="social-btn" title="Instagram">in</a>
+        <a class="social-btn" title="X / Twitter">X</a>
+        <a class="social-btn" title="WhatsApp">W</a>
+        <a class="social-btn" title="LinkedIn">Li</a>
+      </div>
+      <div class="footer-trust">
+        <div class="trust-badge">🔒 SSL Secured</div>
+        <div class="trust-badge">🏦 SBP Compliant</div>
+        <div class="trust-badge">✅ Verified Platform</div>
+      </div>
+    </div>
+
+    <!-- Platform -->
+    <div class="footer-col">
+      <h4>Platform</h4>
+      <ul>
+        <li><a onclick="showPage('home')">Explore Projects</a></li>
+        <li><a onclick="showPage('create')">Start a Campaign</a></li>
+        <li><a onclick="showPage('my-projects')">My Projects</a></li>
+        <li><a>Success Stories</a></li>
+        <li><a>How It Works</a></li>
+        <li><a>Pricing & Fees</a></li>
+      </ul>
+    </div>
+
+    <!-- Categories -->
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <ul>
+        <li><a onclick="filterCat('tech',null);showPage('home')">Tech & Innovation</a></li>
+        <li><a onclick="filterCat('art',null);showPage('home')">Art & Craft</a></li>
+        <li><a onclick="filterCat('film',null);showPage('home')">Film & Documentary</a></li>
+        <li><a onclick="filterCat('music',null);showPage('home')">Music</a></li>
+        <li><a onclick="filterCat('education',null);showPage('home')">Education</a></li>
+        <li><a onclick="filterCat('community',null);showPage('home')">Community & Social</a></li>
+      </ul>
+    </div>
+
+    <!-- Newsletter + Contact -->
+    <div class="footer-col">
+      <div class="footer-newsletter">
+        <h4>Stay Updated</h4>
+        <p>Get weekly highlights of the most inspiring campaigns from across Pakistan, straight to your inbox.</p>
+        <div class="nl-form">
+          <input type="email" placeholder="your@email.com">
+          <button onclick="showToast('Subscribed successfully!')">Subscribe</button>
+        </div>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact Us</h4>
+        <div>
+          <div>support@spark.pk</div>
+          <div>+92 ********</div>
+          <div>Mon – Sat, 9am – 6pm (PKT)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- City bar -->
+  <div class="footer-cities">
+    <span style="font-size:12px;color:rgba(255,255,255,0.4);margin-right:6px">Active in:</span>
+    <span class="city-badge active">Karachi</span>
+    <span class="city-badge active">Lahore</span>
+    <span class="city-badge active">Islamabad</span>
+    <span class="city-badge">Peshawar</span>
+    <span class="city-badge">Quetta</span>
+    <span class="city-badge">Faisalabad</span>
+    <span class="city-badge">Multan</span>
+    <span class="city-badge soon">More cities coming soon</span>
+  </div>
+
+  <!-- Bottom -->
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Spark Technologies (Pvt.) Ltd. All rights reserved. · SECP Reg. No. 0123456 · Karachi, Pakistan</div>
+    <div class="footer-links">
+      <a>Privacy Policy</a>
+      <a>Terms of Service</a>
+      <a>Refund Policy</a>
+      <a>Cookie Policy</a>
+      <a>Investor Relations</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+let currentProject = null, currentAmount = 0;
+let myProjectIds = [], currentFilter = 'all';
+
+const catLabels = {
+  tech:'Tech', art:'Art & Craft', music:'Music',
+  film:'Film', food:'Food', education:'Education', community:'Community'
+};
+
+let projects = [
+  {
+    id:1,
+    title:'VoiceType — AI Language App',
+    category:'tech',
+    shortDesc:'A voice-first mobile app helping Pakistanis write and communicate in their native language using AI.',
+    desc:'VoiceType is a productivity app that uses AI to help people across Pakistan compose messages, documents, and social posts by speaking in their native language. The app supports multiple regional languages and auto-formats content for professional use. Built by a team of three Pakistani engineers, our goal is to remove the language barrier that keeps millions of talented people from participating in the digital economy.',
+    goal:2500000, raised:1840000, backers:1243, days:14,
+    image:'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1200&q=85',
+    creator:'Zara Baig', city:'Lahore',
+    updates:[
+      {title:'Beta Launched to 500 Users!', body:'Our private beta is live and the response has been incredible. Over 2,000 voice-to-text documents created in the first week alone. We are refining the AI model daily based on user feedback.', date:'4 days ago'},
+      {title:'75% Funded — Thank You!', body:'We hit PKR 18.4M raised. We are adding an additional language as a stretch goal. Every backer will receive access to the premium tier at no extra cost.', date:'9 days ago'}
+    ],
+    tiers:[
+      {amount:499, label:'Early Supporter', desc:'1-year premium access + name in credits'},
+      {amount:1499, label:'Patron', desc:'Lifetime access + exclusive early-access workshop'},
+      {amount:4999, label:'Founding Member', desc:'Everything + 1-on-1 onboarding session with our team'}
+    ]
+  },
+  {
+    id:2,
+    title:'Heritage Prints — Block Print Revival',
+    category:'art',
+    shortDesc:'Reviving centuries-old hand block printing craft by training and employing 200 artisan women.',
+    desc:'For centuries, artisan women across southern Punjab have practiced the intricate craft of hand block printing on fabric. Today, that tradition is disappearing as mass production takes over. Heritage Prints is a social enterprise that employs and trains 200 artisan women, connecting their craft directly to buyers worldwide while preserving authentic hand-crafted techniques. Your contribution funds tools, training materials, and fair wages.',
+    goal:1200000, raised:1380000, backers:2761, days:0,
+    image:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&q=85',
+    creator:'Sana Qureshi', city:'Multan',
+    updates:[
+      {title:'FULLY FUNDED — 115%!', body:'We surpassed our goal — what an incredible journey! The extra funds will open a second training center. Every backer will receive a handmade thank-you print from our artisans.', date:'1 day ago'}
+    ],
+    tiers:[
+      {amount:799, label:'Art Lover', desc:'1 hand-printed tote bag + digital certificate'},
+      {amount:2499, label:'Craft Patron', desc:'3-piece fabric bundle + artisan profile card'},
+      {amount:7999, label:'Community Champion', desc:'Custom outfit + name on our artisan wall of honor'}
+    ]
+  },
+  {
+    id:3,
+    title:'Home Kitchen Collective',
+    category:'food',
+    shortDesc:'A monthly subscription box delivering authentic home-cooked Pakistani meals straight to your door.',
+    desc:'Home Kitchen Collective connects talented home chefs — mostly women working from their own kitchens — with food lovers across major Pakistani cities. Each monthly box contains six full meals, handwritten recipe cards, and the personal story of the cook behind each dish. We are building sustainable livelihoods for 50 home cooks in Karachi, Lahore, and Islamabad while celebrating the rich regional diversity of Pakistani cooking.',
+    goal:800000, raised:312000, backers:418, days:38,
+    image:'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=1200&q=85',
+    creator:'Mehwish Siddiqui', city:'Karachi',
+    updates:[
+      {title:'First 50 Boxes Dispatched!', body:'Our pilot batch of 50 Karachi subscribers received their first boxes this week. The feedback has been outstanding — subscribers are calling us the best food experience they have had at home.', date:'6 days ago'}
+    ],
+    tiers:[
+      {amount:999, label:'Taster', desc:'1 month trial box with 6 home-cooked meals'},
+      {amount:2699, label:'Regular', desc:'3-month subscription + printed recipe booklet'},
+      {amount:8999, label:'Annual Patron', desc:'12 months + 20% discount + feature in our cookbook'}
+    ]
+  },
+  {
+    id:4,
+    title:'Summit — Feature Documentary',
+    category:'film',
+    shortDesc:'A feature documentary following three Pakistani women mountaineers on their historic K2 attempt.',
+    desc:'In 2025, three women from Gilgit-Baltistan became the first all-Pakistani female team to attempt K2 in winter. Summit follows their 60-day expedition through breathtaking high-altitude cinematography and deeply personal storytelling. Your contribution covers post-production, international festival submissions, and a free screening tour across Pakistani schools and universities to inspire the next generation of climbers.',
+    goal:3500000, raised:2190000, backers:1872, days:22,
+    image:'https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=1200&q=85',
+    creator:'Bilal Chaudhry', city:'Islamabad',
+    updates:[
+      {title:'Rough Cut Screening — Standing Ovation', body:'We held a rough-cut screening for 80 people in Islamabad last weekend. There was a standing ovation and three national journalists requested interviews. This film is going to make a real impact.', date:'3 days ago'},
+      {title:'Sundance Submission Confirmed', body:'Summit has been officially submitted to Sundance 2026. Thank you all for making this possible — we would not be here without your support.', date:'2 weeks ago'}
+    ],
+    tiers:[
+      {amount:599, label:'Supporter', desc:'Digital screening pass + name in end credits'},
+      {amount:1999, label:'Patron', desc:'Everything + signed director note + behind-the-scenes access'},
+      {amount:9999, label:'Executive Patron', desc:'Producer credit + private premiere screening invitation'}
+    ]
+  },
+  {
+    id:5,
+    title:'Bright Futures School Network',
+    category:'education',
+    shortDesc:'Building 10 solar-powered community schools in underserved villages across rural Pakistan.',
+    desc:'Over five million children in rural Pakistan have no access to quality schooling within a reasonable distance. Bright Futures is building ten low-cost, solar-powered community schools staffed by trained local teachers. Each school serves 80 children and is designed to operate independently for five years. Your contribution directly changes the lives of children who currently have no educational access.',
+    goal:3500000, raised:980000, backers:624, days:52,
+    image:'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1200&q=85',
+    creator:'Dr. Farrukh Mirza', city:'Quetta',
+    updates:[],
+    tiers:[
+      {amount:999, label:'Friend of Education', desc:'Monthly newsletter + certificate of contribution'},
+      {amount:4999, label:'Classroom Sponsor', desc:'Your name on a classroom nameplate + impact report'},
+      {amount:49999, label:'School Patron', desc:'Name a school + quarterly visits + full impact documentation'}
+    ]
+  },
+  {
+    id:6,
+    title:'Strings & Brass — Pakistani Fusion Band',
+    category:'music',
+    shortDesc:'Recording Pakistan\'s first classical-jazz fusion album with 12 traditional and contemporary musicians.',
+    desc:'Strings & Brass brings together 12 musicians from Lahore, Hyderabad, and Peshawar to record Pakistan\'s first classical-jazz fusion album. Traditional string instruments meet saxophones. Percussion meets double bass. The result is a completely original sound rooted in Pakistani musical heritage but pointing to an exciting new direction. We are recording at one of Lahore\'s most storied recording studios and need your support for recording costs, professional mixing, vinyl production, and a five-city national concert tour.',
+    goal:1800000, raised:1340000, backers:1094, days:17,
+    image:'https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=1200&q=85',
+    creator:'Omar Rahim', city:'Lahore',
+    updates:[
+      {title:'Studio Sessions Underway!', body:'We entered the studio this week. Recording the string sections first. The sound we are capturing is unlike anything we have heard before — classical Pakistani instruments in genuine dialogue with jazz harmonics. Posting clips for all backers.', date:'2 days ago'},
+      {title:'National Tour Dates Confirmed', body:'We have confirmed dates in Karachi, Lahore, Islamabad, Peshawar, and Quetta. All Patron-tier backers receive two complimentary tickets to the city of their choice.', date:'1 week ago'}
+    ],
+    tiers:[
+      {amount:499, label:'Listener', desc:'Digital album + exclusive studio clip from the band'},
+      {amount:1799, label:'Music Patron', desc:'Signed vinyl record + digital + priority concert seating'},
+      {amount:5999, label:'Maestro', desc:'Everything + meet and greet + dedicated track credit'}
+    ]
+  }
+];
+
+/* ── RENDER GRID ── */
+function renderGrid(filter='all') {
+  const grid = document.getElementById('project-grid');
+  const list = filter==='all' ? projects : projects.filter(p=>p.category===filter);
+  if (!list.length) { grid.innerHTML='<p style="color:var(--muted);padding:40px 0">No projects in this category yet.</p>'; return; }
+  grid.innerHTML = list.map(p => {
+    const pct = Math.min(100, Math.round((p.raised/p.goal)*100));
+    const funded = p.days===0;
+    return `<div class="project-card" onclick="showDetail(${p.id})">
+      <div class="card-thumb">
+        <img src="${p.image}" alt="${p.title}" loading="lazy">
+        <div class="card-overlay"></div>
+        <div class="card-badge">${catLabels[p.category]||p.category}</div>
+      </div>
+      <div class="card-body">
+        <div class="creator-row">
+          <div class="creator-avatar-sm">${p.creator[0]}</div>
+          <div class="creator-name-sm">${p.creator}</div>
+          <div class="card-location">📍 ${p.city}</div>
+        </div>
+        <div class="card-title">${p.title}</div>
+        <div class="card-desc">${p.shortDesc}</div>
+        <div class="card-pct">${pct}% funded</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+        <div class="card-meta">
+          <div class="card-raised">PKR ${fmtPKR(p.raised)} <span>of PKR ${fmtPKR(p.goal)}</span></div>
+          <div class="card-days ${funded?'funded':''}">${funded?'Funded':p.days+' days left'}</div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function filterCat(cat, btn) {
+  currentFilter = cat;
+  document.querySelectorAll('.cat-chip').forEach(c=>c.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderGrid(cat);
+}
+
+/* ── DETAIL ── */
+function showDetail(id) {
+  currentProject = projects.find(p=>p.id===id);
+  if (!currentProject) return;
+  const p = currentProject;
+  const pct = Math.min(100, Math.round((p.raised/p.goal)*100));
+  const isOwner = myProjectIds.includes(p.id);
+  const funded = p.days===0;
+
+  const updatesHTML = !p.updates.length
+    ? '<p style="color:var(--muted);font-size:14px;padding:14px 0">No updates posted yet. Check back soon!</p>'
+    : p.updates.map(u=>`<div class="update-card">
+        <div class="update-dot"></div>
+        <div style="flex:1">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;flex-wrap:wrap;gap:8px">
+            <div class="update-title">${u.title}</div>
+            <div class="update-date">${u.date}</div>
+          </div>
+          <div class="update-body">${u.body}</div>
+        </div>
+      </div>`).join('');
+
+  const ownerForm = isOwner ? `<div class="update-form-box">
+    <div class="uf-title">Post a Campaign Update</div>
+    <input class="uf-input" id="uf-title" placeholder="Update headline…">
+    <textarea class="uf-textarea" id="uf-body" placeholder="Share your progress, milestones, or a thank-you with your backers…"></textarea>
+    <button class="uf-btn" onclick="postUpdate(${p.id})">Publish Update</button>
+  </div>` : '';
+
+  const tiersHTML = p.tiers.map(t=>`<div class="tier" data-amount="${t.amount}" onclick="selectTier(this,${t.amount})">
+    <div class="tier-price">PKR ${t.amount.toLocaleString()}</div>
+    <div class="tier-name">${t.label}</div>
+    <div class="tier-perk">${t.desc}</div>
+  </div>`).join('');
+
+  document.getElementById('detail-content').innerHTML = `
+    <div class="detail-hero">
+      <img src="${p.image}" alt="${p.title}">
+      <div class="detail-overlay">
+        <div class="detail-cat-badge">${catLabels[p.category]||p.category}</div>
+        <div class="detail-title">${p.title}</div>
+      </div>
+    </div>
+    <div class="detail-body">
+      <div class="detail-meta-row">
+        <div class="creator-avatar-lg">${p.creator[0]}</div>
+        <div class="creator-info">
+          <strong>${p.creator}</strong>
+          <span>Campaign Creator</span>
+        </div>
+        <div class="meta-city">📍 ${p.city}, Pakistan</div>
+      </div>
+      <div class="detail-grid">
+        <div>
+          <div class="detail-desc"><p>${p.desc}</p></div>
+          <div class="updates-wrap">
+            <div class="updates-heading">Campaign Updates <span style="font-size:14px;color:var(--muted);font-family:'Outfit',sans-serif;font-weight:400">(${p.updates.length})</span></div>
+            ${ownerForm}
+            ${updatesHTML}
+          </div>
+        </div>
+        <div class="sidebar">
+          <div class="sidebar-raised">PKR ${fmtPKR(p.raised)}</div>
+          <div class="sidebar-goal">raised of PKR ${fmtPKR(p.goal)} goal</div>
+          <div class="sidebar-progress"><div class="sidebar-fill" style="width:${pct}%"></div></div>
+          <div class="sidebar-stats">
+            <div><div class="s-stat-num">${p.backers.toLocaleString()}</div><div class="s-stat-label">Backers</div></div>
+            <div><div class="s-stat-num" style="${funded?'color:var(--green)':''}">${funded?'Funded':p.days+' days'}</div><div class="s-stat-label">${funded?'':'Remaining'}</div></div>
+          </div>
+          <div class="tiers-title">Choose a Reward Tier</div>
+          <div id="tiers-container">${tiersHTML}</div>
+          <div class="custom-lbl">Or enter a custom amount</div>
+          <div class="custom-row">
+            <span class="rs-sign">PKR</span>
+            <input type="number" id="custom-inp" placeholder="0" min="1" oninput="setAmt(this.value)">
+          </div>
+          <button class="back-btn-main" onclick="openPayment()">Back This Project →</button>
+        </div>
+      </div>
+    </div>`;
+  showPage('detail');
+}
+
+function selectTier(el, amount) {
+  document.querySelectorAll('.tier').forEach(t=>t.classList.remove('selected'));
+  el.classList.add('selected');
+  currentAmount = amount;
+  document.getElementById('custom-inp').value = amount;
+}
+function setAmt(v) {
+  currentAmount = parseFloat(v)||0;
+  document.querySelectorAll('.tier').forEach(t=>t.classList.toggle('selected', parseFloat(t.dataset.amount)===currentAmount));
+}
+
+/* ── PAYMENT ── */
+function openPayment() {
+  if (!currentAmount||currentAmount<1) { showToast('Please select or enter an amount first'); return; }
+  const p = currentProject;
+  document.getElementById('modal-content').innerHTML=`
+    <div class="modal-h">Support This Campaign</div>
+    <div class="modal-sub">${p.title} · ${p.city}, Pakistan</div>
+    <div class="pay-amount-box">
+      <div class="lbl">Your contribution</div>
+      <div class="amt">PKR ${Number(currentAmount).toLocaleString()}</div>
+      <div class="curr">Pakistani Rupees</div>
+    </div>
+    <div class="card-visual">
+      <div class="card-chip"></div>
+      <div class="card-num" id="cnum">•••• •••• •••• ••••</div>
+      <div class="card-bot"><span id="cname">YOUR NAME</span><span id="cexp">MM/YY</span></div>
+    </div>
+    <div class="pay-form">
+      <div class="form-group">
+        <label class="form-label">Cardholder Name</label>
+        <input class="form-input" type="text" placeholder="e.g. Ahmed Khan" oninput="document.getElementById('cname').textContent=this.value||'YOUR NAME'">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Card Number</label>
+        <input class="form-input" type="text" maxlength="19" placeholder="1234 5678 9012 3456" oninput="fmtCard(this)">
+      </div>
+      <div class="two-col">
+        <div class="form-group"><label class="form-label">Expiry</label><input class="form-input" type="text" placeholder="MM/YY" maxlength="5" oninput="fmtExp(this)"></div>
+        <div class="form-group"><label class="form-label">CVV</label><input class="form-input" type="password" placeholder="•••" maxlength="4"></div>
+      </div>
+      <button class="pay-submit" onclick="processPayment()">Contribute PKR ${Number(currentAmount).toLocaleString()} →</button>
+      <div class="secure-note">🔒 256-bit SSL Encryption · Funds held securely until goal is met · Full refund if goal not reached</div>
+    </div>`;
+  document.getElementById('payment-modal').classList.add('open');
+}
+
+function fmtCard(el){let v=el.value.replace(/\D/g,'').substring(0,16);el.value=v.replace(/(.{4})/g,'$1 ').trim();document.getElementById('cnum').textContent=v.padEnd(16,'•').replace(/(.{4})/g,'$1 ').trim();}
+function fmtExp(el){let v=el.value.replace(/\D/g,'');if(v.length>=2)v=v.substring(0,2)+'/'+v.substring(2);el.value=v;document.getElementById('cexp').textContent=el.value||'MM/YY';}
+
+function processPayment(){
+  document.getElementById('modal-content').innerHTML=`<div style="text-align:center;padding:52px 20px"><div style="font-size:48px;display:inline-block;animation:spin 1s linear infinite">⏳</div><div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:var(--text);margin-top:18px">Processing Payment…</div><div style="color:var(--muted);margin-top:7px;font-size:13px">Encrypting your transaction securely</div></div>`;
+  setTimeout(()=>{
+    currentProject.raised += currentAmount;
+    currentProject.backers += 1;
+    document.getElementById('modal-content').innerHTML=`<div class="success-wrap">
+      <span class="success-icon">🎉</span>
+      <h2>You're a Backer!</h2>
+      <p>Your <strong>PKR ${Number(currentAmount).toLocaleString()}</strong> contribution to<br><strong>${currentProject.title}</strong><br>has been confirmed. Thank you for supporting Pakistani talent!</p>
+      <button class="success-btn" onclick="closeModal();showDetail(${currentProject.id})">View Campaign →</button>
+    </div>`;
+    renderGrid(currentFilter);
+    updateStats();
+  }, 2400);
+}
+
+function closeModal(){ document.getElementById('payment-modal').classList.remove('open'); }
+document.getElementById('payment-modal').addEventListener('click', e=>{ if(e.target===e.currentTarget) closeModal(); });
+
+/* ── CREATE ── */
+function createProject(){
+  const title = document.getElementById('new-title').value.trim();
+  const category = document.getElementById('new-category').value;
+  const shortDesc = document.getElementById('new-short-desc').value.trim();
+  const desc = document.getElementById('new-desc').value.trim();
+  const goal = parseFloat(document.getElementById('new-goal').value);
+  const days = parseInt(document.getElementById('new-days').value);
+  const image = document.getElementById('new-image-select').value;
+  if (!title||!shortDesc||!desc||!goal||!days) { showToast('Please fill in all required fields'); return; }
+  const p = {
+    id:Date.now(), title, category, shortDesc, desc, goal, raised:0, backers:0, days, image,
+    creator:'You', city:'Pakistan',
+    updates:[],
+    tiers:[
+      {amount:Math.max(499,Math.round(goal*0.002)), label:'Supporter', desc:'Thank you message + name in credits'},
+      {amount:Math.max(1499,Math.round(goal*0.006)), label:'Patron', desc:'Exclusive updates + reward package'},
+      {amount:Math.max(4999,Math.round(goal*0.02)), label:'Champion', desc:'Premium rewards + 1-on-1 with creator'}
+    ]
+  };
+  projects.unshift(p);
+  myProjectIds.push(p.id);
+  document.getElementById('new-title').value='';
+  document.getElementById('new-short-desc').value='';
+  document.getElementById('new-desc').value='';
+  document.getElementById('new-goal').value='';
+  document.getElementById('new-days').value='';
+  renderGrid(currentFilter);
+  updateStats();
+  showToast('Campaign launched successfully!');
+  showDetail(p.id);
+}
+
+function postUpdate(pid){
+  const p = projects.find(x=>x.id===pid);
+  const title = document.getElementById('uf-title').value.trim();
+  const body = document.getElementById('uf-body').value.trim();
+  if (!title||!body) { showToast('Please enter a title and message'); return; }
+  p.updates.unshift({title, body, date:'Just now'});
+  showToast('Update published!');
+  showDetail(pid);
+}
+
+/* ── MY PROJECTS ── */
+function renderMyProjects(){
+  const myPs = projects.filter(p=>myProjectIds.includes(p.id));
+  const el = document.getElementById('my-projects-content');
+  if (!myPs.length){
+    el.innerHTML=`<div class="empty-state"><span class="empty-icon">✨</span><h3>No campaigns yet</h3><p>Launch your first campaign today and start making an impact across Pakistan.</p><button class="btn btn-primary" onclick="showPage('create')">Start a Campaign</button></div>`;
+  } else {
+    el.innerHTML=`<div class="project-grid">${myPs.map(p=>{
+      const pct=Math.min(100,Math.round((p.raised/p.goal)*100));
+      return `<div class="project-card" onclick="showDetail(${p.id})">
+        <div class="card-thumb"><img src="${p.image}" alt="${p.title}" loading="lazy"><div class="card-overlay"></div><div class="card-badge">${catLabels[p.category]||p.category}</div></div>
+        <div class="card-body">
+          <div class="card-title">${p.title}</div>
+          <div class="card-pct">${pct}% funded</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+          <div class="card-meta"><div class="card-raised">PKR ${fmtPKR(p.raised)} <span>raised</span></div><div class="card-days">${p.days} days left</div></div>
+        </div>
+      </div>`;
+    }).join('')}</div>`;
+  }
+}
+
+/* ── NAV ── */
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  if (id==='home') renderGrid(currentFilter);
+  if (id==='my-projects') renderMyProjects();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ── UTILS ── */
+function updateStats(){
+  const total = projects.reduce((s,p)=>s+p.raised,0);
+  const funded = projects.filter(p=>p.raised>=p.goal).length;
+  const backers = projects.reduce((s,p)=>s+p.backers,0);
+  document.getElementById('stat-raised').textContent = 'PKR '+fmtPKR(total + 18000000000);
+  document.getElementById('stat-projects').textContent = (3240+funded).toLocaleString();
+  document.getElementById('stat-backers').textContent = fmtK(210000+backers);
+}
+
+function fmtPKR(n){
+  if (n>=1000000000) return (n/1000000000).toFixed(1)+'B';
+  if (n>=1000000) return (n/1000000).toFixed(1)+'M';
+  if (n>=1000) return (n/1000).toFixed(0)+'K';
+  return n.toLocaleString();
+}
+function fmtK(n){
+  if (n>=1000000) return (n/1000000).toFixed(1)+'M+';
+  if (n>=1000) return (n/1000).toFixed(0)+'K+';
+  return n.toString();
+}
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 3500);
+}
+
+/* ── INIT ── */
+renderGrid();
+updateStats();
+</script>
+</body>
+</html>
